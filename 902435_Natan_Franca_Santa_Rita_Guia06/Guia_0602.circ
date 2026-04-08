@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<project source="2.16.2.2.jar" version="1.0">
+  This file is intended to be loaded by Logisim http://logisim.altervista.org
+
+  <lib desc="#Wiring" name="0"/>
+  <lib desc="#Gates" name="1"/>
+  <lib desc="#TTL" name="2"/>
+  <lib desc="#Plexers" name="3"/>
+  <lib desc="#Arithmetic" name="4"/>
+  <lib desc="#Memory" name="5"/>
+  <lib desc="#I/O" name="6"/>
+  <lib desc="#Base" name="7">
+    <tool name="Text Tool">
+      <a name="text" val=""/>
+      <a name="font" val="Dialog plain 12"/>
+      <a name="color" val="#000000"/>
+      <a name="halign" val="center"/>
+      <a name="valign" val="base"/>
+    </tool>
+  </lib>
+  <main name="main"/>
+  <options>
+    <a name="gateUndefined" val="ignore"/>
+    <a name="simlimit" val="1000"/>
+    <a name="simrand" val="0"/>
+  </options>
+  <mappings>
+    <tool lib="7" map="Button2" name="Poke Tool"/>
+    <tool lib="7" map="Button3" name="Menu Tool"/>
+    <tool lib="7" map="Ctrl Button1" name="Menu Tool"/>
+  </mappings>
+  <toolbar>
+    <tool lib="7" name="Poke Tool"/>
+    <tool lib="7" name="Edit Tool"/>
+    <sep/>
+    <tool lib="7" name="Text Tool">
+      <a name="text" val=""/>
+      <a name="font" val="Dialog plain 12"/>
+      <a name="color" val="#000000"/>
+      <a name="halign" val="center"/>
+      <a name="valign" val="base"/>
+    </tool>
+    <tool lib="0" name="Pin">
+      <a name="tristate" val="false"/>
+    </tool>
+    <tool lib="0" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+    </tool>
+    <tool lib="1" name="NOT Gate"/>
+    <tool lib="1" name="AND Gate"/>
+    <tool lib="1" name="OR Gate"/>
+  </toolbar>
+  <circuit name="main">
+    <a name="circuit" val="main"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(190,150)" to="(240,150)"/>
+    <wire from="(190,250)" to="(240,250)"/>
+    <wire from="(190,350)" to="(240,350)"/>
+    <wire from="(130,140)" to="(240,140)"/>
+    <wire from="(130,240)" to="(240,240)"/>
+    <wire from="(130,340)" to="(240,340)"/>
+    <wire from="(70,130)" to="(240,130)"/>
+    <wire from="(70,230)" to="(240,230)"/>
+    <wire from="(70,330)" to="(240,330)"/>
+    <wire from="(190,350)" to="(190,380)"/>
+    <wire from="(270,190)" to="(300,190)"/>
+    <wire from="(270,290)" to="(300,290)"/>
+    <wire from="(130,190)" to="(130,240)"/>
+    <wire from="(190,150)" to="(190,200)"/>
+    <wire from="(190,250)" to="(190,300)"/>
+    <wire from="(130,290)" to="(130,340)"/>
+    <wire from="(70,130)" to="(70,180)"/>
+    <wire from="(70,230)" to="(70,280)"/>
+    <wire from="(70,330)" to="(70,380)"/>
+    <wire from="(70,120)" to="(70,130)"/>
+    <wire from="(190,200)" to="(240,200)"/>
+    <wire from="(190,300)" to="(240,300)"/>
+    <wire from="(130,190)" to="(240,190)"/>
+    <wire from="(130,290)" to="(240,290)"/>
+    <wire from="(130,120)" to="(130,140)"/>
+    <wire from="(70,180)" to="(240,180)"/>
+    <wire from="(70,280)" to="(240,280)"/>
+    <wire from="(190,120)" to="(190,150)"/>
+    <wire from="(270,140)" to="(300,140)"/>
+    <wire from="(270,240)" to="(300,240)"/>
+    <wire from="(270,340)" to="(300,340)"/>
+    <wire from="(130,340)" to="(130,380)"/>
+    <wire from="(130,140)" to="(130,190)"/>
+    <wire from="(130,240)" to="(130,290)"/>
+    <wire from="(190,200)" to="(190,250)"/>
+    <wire from="(190,300)" to="(190,350)"/>
+    <wire from="(70,180)" to="(70,230)"/>
+    <wire from="(70,280)" to="(70,330)"/>
+    <comp lib="7" loc="(193,34)" name="Text">
+      <a name="text" val="Guia_0602 - Natan França Santa Rita - 902435"/>
+      <a name="font" val="Dialog bold 16"/>
+    </comp>
+    <comp lib="0" loc="(300,140)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S_A"/>
+    </comp>
+    <comp lib="0" loc="(190,120)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="z"/>
+    </comp>
+    <comp loc="(270,240)" name="Letra C"/>
+    <comp lib="7" loc="(396,195)" name="Text">
+      <a name="text" val="F (X,Y,Z) = π M ( 0, 2, 3 )"/>
+    </comp>
+    <comp lib="0" loc="(300,190)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S_B"/>
+    </comp>
+    <comp lib="7" loc="(395,144)" name="Text">
+      <a name="text" val="F (X,Y,Z) = π M ( 1, 4, 5 ) "/>
+    </comp>
+    <comp lib="0" loc="(130,120)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="y"/>
+    </comp>
+    <comp lib="0" loc="(300,290)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S_D"/>
+    </comp>
+    <comp loc="(270,290)" name="Letra D"/>
+    <comp lib="0" loc="(300,340)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S_E"/>
+    </comp>
+    <comp lib="0" loc="(300,240)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S_C"/>
+    </comp>
+    <comp loc="(270,190)" name="Letra B"/>
+    <comp loc="(270,140)" name="Letra A"/>
+    <comp lib="7" loc="(403,244)" name="Text">
+      <a name="text" val="F (X,Y,Z) = π M ( 1, 2, 3, 6 )"/>
+    </comp>
+    <comp lib="0" loc="(70,120)" name="Pin">
+      <a name="facing" val="south"/>
+      <a name="tristate" val="false"/>
+      <a name="label" val="x"/>
+    </comp>
+    <comp lib="7" loc="(403,346)" name="Text">
+      <a name="text" val="F (X,Y,Z) = π M ( 0, 1, 5, 7 ) "/>
+    </comp>
+    <comp loc="(270,340)" name="Letra E"/>
+    <comp lib="7" loc="(401,295)" name="Text">
+      <a name="text" val="F (X,Y,Z) = π M ( 0, 1, 4, 5 )"/>
+    </comp>
+  </circuit>
+  <circuit name="Letra A">
+    <a name="circuit" val="Letra A"/>
+    <a name="clabel" val="A"/>
+    <a name="clabelup" val="north"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(60,20)" to="(120,20)"/>
+    <wire from="(40,130)" to="(100,130)"/>
+    <wire from="(230,30)" to="(230,40)"/>
+    <wire from="(60,20)" to="(60,30)"/>
+    <wire from="(80,70)" to="(80,80)"/>
+    <wire from="(230,60)" to="(230,80)"/>
+    <wire from="(40,80)" to="(80,80)"/>
+    <wire from="(140,20)" to="(180,20)"/>
+    <wire from="(140,90)" to="(180,90)"/>
+    <wire from="(80,40)" to="(180,40)"/>
+    <wire from="(80,70)" to="(180,70)"/>
+    <wire from="(80,40)" to="(80,70)"/>
+    <wire from="(280,50)" to="(300,50)"/>
+    <wire from="(100,90)" to="(100,130)"/>
+    <wire from="(40,30)" to="(60,30)"/>
+    <wire from="(100,90)" to="(120,90)"/>
+    <wire from="(230,40)" to="(250,40)"/>
+    <wire from="(210,30)" to="(230,30)"/>
+    <wire from="(230,60)" to="(250,60)"/>
+    <wire from="(210,80)" to="(230,80)"/>
+    <comp lib="1" loc="(140,20)" name="NOT Gate"/>
+    <comp lib="1" loc="(210,80)" name="OR Gate"/>
+    <comp lib="1" loc="(140,90)" name="NOT Gate"/>
+    <comp lib="0" loc="(40,80)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Y"/>
+    </comp>
+    <comp lib="0" loc="(40,130)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Z"/>
+    </comp>
+    <comp lib="0" loc="(40,30)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="X"/>
+    </comp>
+    <comp lib="0" loc="(300,50)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="1" loc="(210,30)" name="OR Gate"/>
+    <comp lib="1" loc="(280,50)" name="AND Gate"/>
+  </circuit>
+  <circuit name="Letra B">
+    <a name="circuit" val="Letra B"/>
+    <a name="clabel" val="B"/>
+    <a name="clabelup" val="north"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(40,130)" to="(100,130)"/>
+    <wire from="(60,20)" to="(180,20)"/>
+    <wire from="(60,70)" to="(180,70)"/>
+    <wire from="(230,30)" to="(230,40)"/>
+    <wire from="(60,20)" to="(60,30)"/>
+    <wire from="(80,80)" to="(80,90)"/>
+    <wire from="(230,60)" to="(230,80)"/>
+    <wire from="(40,80)" to="(80,80)"/>
+    <wire from="(80,90)" to="(120,90)"/>
+    <wire from="(140,90)" to="(180,90)"/>
+    <wire from="(100,40)" to="(100,130)"/>
+    <wire from="(280,50)" to="(300,50)"/>
+    <wire from="(60,30)" to="(60,70)"/>
+    <wire from="(40,30)" to="(60,30)"/>
+    <wire from="(230,40)" to="(250,40)"/>
+    <wire from="(210,30)" to="(230,30)"/>
+    <wire from="(230,60)" to="(250,60)"/>
+    <wire from="(210,80)" to="(230,80)"/>
+    <wire from="(100,40)" to="(180,40)"/>
+    <comp lib="0" loc="(40,80)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Y"/>
+    </comp>
+    <comp lib="1" loc="(210,80)" name="OR Gate"/>
+    <comp lib="0" loc="(40,130)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Z"/>
+    </comp>
+    <comp lib="0" loc="(40,30)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="X"/>
+    </comp>
+    <comp lib="1" loc="(140,90)" name="NOT Gate"/>
+    <comp lib="1" loc="(280,50)" name="AND Gate"/>
+    <comp lib="1" loc="(210,30)" name="OR Gate"/>
+    <comp lib="0" loc="(300,50)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S"/>
+    </comp>
+  </circuit>
+  <circuit name="Letra C">
+    <a name="circuit" val="Letra C"/>
+    <a name="clabel" val="C"/>
+    <a name="clabelup" val="north"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(40,130)" to="(100,130)"/>
+    <wire from="(60,20)" to="(180,20)"/>
+    <wire from="(230,30)" to="(230,40)"/>
+    <wire from="(60,20)" to="(60,30)"/>
+    <wire from="(80,70)" to="(80,80)"/>
+    <wire from="(230,60)" to="(230,80)"/>
+    <wire from="(40,80)" to="(80,80)"/>
+    <wire from="(80,70)" to="(120,70)"/>
+    <wire from="(140,40)" to="(180,40)"/>
+    <wire from="(140,70)" to="(180,70)"/>
+    <wire from="(280,50)" to="(300,50)"/>
+    <wire from="(100,90)" to="(100,130)"/>
+    <wire from="(40,30)" to="(60,30)"/>
+    <wire from="(100,40)" to="(120,40)"/>
+    <wire from="(230,40)" to="(250,40)"/>
+    <wire from="(210,30)" to="(230,30)"/>
+    <wire from="(230,60)" to="(250,60)"/>
+    <wire from="(210,80)" to="(230,80)"/>
+    <wire from="(100,90)" to="(180,90)"/>
+    <wire from="(100,40)" to="(100,90)"/>
+    <comp lib="1" loc="(210,30)" name="OR Gate"/>
+    <comp lib="1" loc="(140,40)" name="NOT Gate"/>
+    <comp lib="0" loc="(40,130)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Z"/>
+    </comp>
+    <comp lib="0" loc="(40,30)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="X"/>
+    </comp>
+    <comp lib="1" loc="(280,50)" name="AND Gate"/>
+    <comp lib="1" loc="(140,70)" name="NOT Gate"/>
+    <comp lib="0" loc="(40,80)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Y"/>
+    </comp>
+    <comp lib="0" loc="(300,50)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="1" loc="(210,80)" name="OR Gate"/>
+  </circuit>
+  <circuit name="Letra D">
+    <a name="circuit" val="Letra D"/>
+    <a name="clabel" val="D"/>
+    <a name="clabelup" val="north"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(80,30)" to="(80,80)"/>
+    <wire from="(80,30)" to="(140,30)"/>
+    <wire from="(40,80)" to="(80,80)"/>
+    <comp lib="0" loc="(40,80)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Y"/>
+    </comp>
+    <comp lib="0" loc="(140,30)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="0" loc="(40,130)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Z"/>
+    </comp>
+    <comp lib="0" loc="(40,30)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="X"/>
+    </comp>
+  </circuit>
+  <circuit name="Letra E">
+    <a name="circuit" val="Letra E"/>
+    <a name="clabel" val=""/>
+    <a name="clabelup" val="east"/>
+    <a name="clabelfont" val="Dialog plain 12"/>
+    <a name="clabelcolor" val="#000000"/>
+    <wire from="(60,70)" to="(120,70)"/>
+    <wire from="(40,130)" to="(100,130)"/>
+    <wire from="(60,20)" to="(180,20)"/>
+    <wire from="(160,90)" to="(160,100)"/>
+    <wire from="(230,30)" to="(230,40)"/>
+    <wire from="(60,20)" to="(60,30)"/>
+    <wire from="(230,60)" to="(230,80)"/>
+    <wire from="(40,80)" to="(80,80)"/>
+    <wire from="(140,70)" to="(180,70)"/>
+    <wire from="(80,40)" to="(180,40)"/>
+    <wire from="(100,100)" to="(100,130)"/>
+    <wire from="(280,50)" to="(300,50)"/>
+    <wire from="(60,30)" to="(60,70)"/>
+    <wire from="(80,40)" to="(80,80)"/>
+    <wire from="(40,30)" to="(60,30)"/>
+    <wire from="(100,100)" to="(120,100)"/>
+    <wire from="(160,90)" to="(180,90)"/>
+    <wire from="(140,100)" to="(160,100)"/>
+    <wire from="(230,40)" to="(250,40)"/>
+    <wire from="(210,30)" to="(230,30)"/>
+    <wire from="(230,60)" to="(250,60)"/>
+    <wire from="(210,80)" to="(230,80)"/>
+    <comp lib="0" loc="(40,80)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Y"/>
+    </comp>
+    <comp lib="0" loc="(40,130)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="Z"/>
+    </comp>
+    <comp lib="1" loc="(210,80)" name="OR Gate"/>
+    <comp lib="0" loc="(40,30)" name="Pin">
+      <a name="tristate" val="false"/>
+      <a name="label" val="X"/>
+    </comp>
+    <comp lib="1" loc="(140,100)" name="NOT Gate"/>
+    <comp lib="1" loc="(140,70)" name="NOT Gate"/>
+    <comp lib="0" loc="(300,50)" name="Pin">
+      <a name="facing" val="west"/>
+      <a name="output" val="true"/>
+      <a name="label" val="S"/>
+    </comp>
+    <comp lib="1" loc="(210,30)" name="OR Gate"/>
+    <comp lib="1" loc="(280,50)" name="AND Gate"/>
+  </circuit>
+</project>
