@@ -1,0 +1,410 @@
+
+
+
+
+%%%%%%%%%%%%%%%%%%% 1. INTRODUÇÃO %%%%%%%%%%%%%%%%%%%
+\section{Introdução}
+
+A evolução dos circuitos digitais nas últimas décadas transformou profundamente
+o processo de projeto de hardware. O projetista se depara hoje com uma variedade
+grande de opções tecnológicas --- desde circuitos integrados totalmente
+customizados, que exigem investimentos iniciais elevados, até dispositivos de
+lógica programável mais acessíveis e flexíveis, adequados a projetos dos mais
+variados portes.
+
+Nesse cenário, os Dispositivos Lógicos Programáveis --- PLDs, do inglês
+\textit{Programmable Logic Devices} --- se destacam pela possibilidade de
+configuração após a fabricação, feita pelo próprio usuário. Isso reduz
+bastante os custos e o tempo de desenvolvimento em comparação com circuitos
+integrados customizados \cite{freitas2005}. Com o apoio de ferramentas de
+automação de projeto eletrônico (EDA --- \textit{Electronic Design Automation})
+e linguagens de descrição de hardware (HDLs), os PLDs permitem que projetistas
+desenvolvam soluções sofisticadas sem precisar dominar cada detalhe da
+arquitetura interna do dispositivo.
+
+Segundo \citeonline{freitas2005}, características como alta durabilidade,
+reconfiguração de até um milhão de vezes, velocidade de resposta na ordem de
+nanossegundos e facilidade de programação em ambiente Windows tornam os PLDs
+bem adequados para automação industrial --- segmento onde o equilíbrio entre
+desempenho, custo e confiabilidade é fundamental. Essa adequação motivou
+estudos práticos, como o realizado pelos próprios autores, que criaram um
+controlador lógico baseado em CPLD para automatizar uma planta didática
+industrial com custo muito inferior ao dos controladores lógicos programáveis
+(CLPs) tradicionais.
+
+Com base nesse contexto, este artigo tem três objetivos: \textit{(i)}
+caracterizar as principais tecnologias usadas no projeto de sistemas
+digitais --- ASIC, ASSP, SPLD, CPLD, SOC e FPGA ---; \textit{(ii)} apresentar
+a evolução histórica dos dispositivos de lógica simples (PROM, PLA e PAL) por
+meio de análise comparativa; e \textit{(iii)} comparar as arquiteturas CPLD e
+FPGA, discutindo vantagens e limitações de cada uma em situações práticas. Para
+isso, são usados os estudos de \citeonline{freitas2005}, as contribuições de
+\citeonline{brown1996} sobre arquiteturas de FPGAs e CPLDs, e a perspectiva
+histórica de \citeonline{trimberger2015} sobre três décadas de evolução da
+tecnologia FPGA.
+
+
+%%%%%%%%%%%%%%%%%%% 2. TECNOLOGIAS PARA PROJETOS DE SISTEMAS DIGITAIS %%%%%%%%%%%
+\section{Tecnologias para Projetos de Sistemas Digitais}
+
+O projeto de sistemas digitais pode ser feito por diferentes abordagens, cada
+uma com características distintas de custo, desempenho, flexibilidade e tempo
+de colocação no mercado. Conforme organizado por \citeonline{freitas2005},
+essas tecnologias se dividem em três grandes grupos: circuitos customizados
+(ASICs), soluções semicustomizadas (MPGAs e \textit{Standard Cells}) e
+dispositivos de lógica programável (PLDs), que se subdividem em SPLDs, CPLDs
+e FPGAs. A esses grupos somam-se os ASSPs e os SOCs, com crescente relevância
+no cenário tecnológico atual.
+
+A escolha entre essas tecnologias é uma das decisões mais importantes do ciclo
+de projeto. Conforme apontado por \citeonline{chan1994}, não existe tecnologia
+universalmente superior: a melhor opção depende de variáveis como volume de
+produção, complexidade lógica, consumo de energia, prazo de desenvolvimento e
+orçamento. As subseções a seguir caracterizam cada uma dessas tecnologias.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.82\textwidth]{figuras/hierarquia_tecnologias.png}
+  \caption{Hierarquia das tecnologias de projeto de sistemas digitais}
+  \label{fig:hierarquia}
+  \legend{Fonte: Elaborado pelo autor com base em \citeonline{freitas2005}.}
+\end{figure}
+
+\subsection{ASIC --- \textit{Application Specific Integrated Circuit}}
+
+Os ASICs, ou Circuitos Integrados de Aplicação Específica, são a categoria mais
+customizada de circuitos digitais. Esses dispositivos são projetados e fabricados
+para uma única aplicação, o que exige o desenvolvimento de máscaras
+fotolitográficas exclusivas para cada projeto. Isso resulta em custos iniciais
+de projeto elevados e ciclos de desenvolvimento longos. Por outro lado, em
+produções em larga escala esses custos são diluídos, tornando o custo por
+unidade bastante competitivo \cite{freitas2005}.
+
+Além do aspecto econômico em escala, os ASICs oferecem desempenho superior e
+menor consumo de energia em relação a soluções programáveis, pois são
+otimizados especificamente para a função que realizam. Essa combinação torna
+os ASICs a solução preferida para produtos de consumo em massa, como
+processadores de smartphones e controladores de interfaces de comunicação de
+alta velocidade.
+
+\subsection{ASSP --- \textit{Application Specific Standard Product}}
+
+Os ASSPs, ou Produtos Padronizados de Aplicação Específica, ficam em uma
+posição intermediária entre os ASICs e os circuitos integrados de propósito
+geral. Diferente dos ASICs, desenvolvidos sob encomenda para um único cliente,
+os ASSPs são projetados para um segmento de mercado específico e vendidos como
+produtos padronizados a múltiplos compradores. Exemplos comuns incluem chipsets
+para comunicação de dados, decodificadores de vídeo digital, controladores USB
+e processadores de sinal para áudio e vídeo.
+
+Por não exigirem projeto interno pelo usuário final, os ASSPs reduzem bastante
+o esforço e o tempo de desenvolvimento, sendo uma solução de meio-termo entre a
+alta customização dos ASICs e a flexibilidade dos dispositivos programáveis.
+Sua principal limitação é a impossibilidade de adaptação às necessidades
+específicas de cada projeto, já que a função do dispositivo é definida pelo
+fabricante.
+
+\subsection{SPLD --- \textit{Simple Programmable Logic Device}}
+
+Os SPLDs, ou Dispositivos de Lógica Programável Simples, são a categoria mais
+básica dos PLDs. Esse grupo inclui dispositivos como PLAs
+(\textit{Programmable Logic Arrays}), PALs (\textit{Programmable Array Logic})
+e outros de arquitetura similar, todos baseados em estruturas de planos de
+portas lógicas programáveis. Suas principais vantagens são o baixo custo e o
+bom desempenho para implementações de menor complexidade \cite{freitas2005}.
+
+O principal problema dos SPLDs, conforme apontado por \citeonline{freitas2005},
+é que sua capacidade é limitada: a estrutura dos planos lógicos cresce muito
+rapidamente à medida que o número de entradas aumenta, tornando inviável
+ampliar indefinidamente a complexidade lógica em um único dispositivo. Essa
+limitação foi o principal motivo para o desenvolvimento dos CPLDs, que integram
+múltiplos blocos SPLD em um único chip.
+
+\subsection{CPLD --- \textit{Complex Programmable Logic Device}}
+
+Os CPLDs, ou Dispositivos de Lógica Programável Complexa, surgiram para superar
+os limites de capacidade dos SPLDs. A solução adotada foi integrar múltiplos
+blocos SPLD em um único chip, conectados entre si por uma matriz de interconexão
+programável. Na família MAX~3000A da Altera, por exemplo, essa interconexão é
+feita pelo PIA (\textit{Programmable Interconnect Array}), um barramento global
+que liga blocos lógicos, macrocélulas e blocos de controle de entrada e saída
+\cite{freitas2005}.
+
+Essa arquitetura permite capacidade lógica equivalente a até 50 dispositivos
+SPLDs típicos, mantendo as vantagens de baixo custo, alta velocidade e
+programação não volátil por meio de tecnologia EEPROM
+(\textit{Electrically Erasable Programmable Read-Only Memory}). Segundo
+\citeonline{brown1996}, a previsibilidade de temporização é uma das
+características mais valorizadas dos CPLDs: os atrasos de propagação são fixos,
+independentemente da lógica implementada --- o que é crítico em sistemas de
+controle industrial.
+
+\subsection{SOC --- \textit{System on Chip}}
+
+O SOC, ou Sistema em Chip, representa o maior nível de integração no projeto
+de sistemas digitais. Nessa abordagem, todos os componentes de um sistema
+eletrônico completo --- incluindo um ou mais processadores, memórias, interfaces
+de entrada e saída, controladores de comunicação e blocos de lógica específica
+--- são colocados em um único circuito integrado. Isso traz reduções importantes
+em tamanho físico, consumo de energia e custo de produção em escala.
+
+Os SOCs são muito usados em dispositivos móveis, sistemas embarcados de alto
+desempenho, equipamentos de telecomunicações e dispositivos de Internet das
+Coisas (IoT). O desenvolvimento de um SOC, porém, é bastante complexo, exigindo
+equipes multidisciplinares e investimentos altos em ferramentas de EDA e
+verificação formal, o que limita sua viabilidade a empresas e projetos de grande
+porte.
+
+\subsection{FPGA --- \textit{Field Programmable Gate Array}}
+
+Os FPGAs, ou Arrays de Portas Programáveis em Campo, são a categoria de maior
+densidade e flexibilidade entre os dispositivos lógicos programáveis.
+Desenvolvidos comercialmente pela Xilinx Inc.\ em 1984, consistem em grandes
+arranjos bidimensionais de células lógicas configuráveis, interconectadas por
+uma estrutura de roteamento programável com canais horizontais e verticais e
+chaves programáveis \cite{freitas2005}.
+
+Diferente dos CPLDs, que usam planos de portas AND e OR, os FPGAs empregam
+blocos lógicos baseados em tabelas de consulta (\textit{Look-Up Tables} --- LUTs),
+registradores e, nos modelos mais modernos, multiplicadores de hardware, blocos
+de memória embutida e núcleos de processador rígidos (\textit{hard cores}).
+Segundo \citeonline{trimberger2015}, a tecnologia FPGA passou por três grandes
+fases --- viabilidade, acumulação e especialização ---, tornando-se hoje uma
+plataforma fundamental tanto para prototipação de ASICs quanto para
+implementação de sistemas digitais de alta complexidade.
+
+
+%%%%%%%%%%%%%%%%%%% 3. EVOLUÇÃO DOS SPLDS: PROM, PLA E PAL %%%%%%%%%%%%%%%%%%%
+\section{Evolução dos Dispositivos de Lógica Programável Simples: PROM, PLA e PAL}
+
+Entender a trajetória histórica dos PLDs é importante para contextualizar as
+tecnologias atuais e as razões que levaram ao desenvolvimento de arquiteturas
+cada vez mais sofisticadas. Três dispositivos foram especialmente relevantes
+nesse processo: a PROM, o PLA e o PAL. O Quadro~\ref{tab:splds} apresenta uma
+comparação entre esses dispositivos.
+
+
+\renewcommand{\arraystretch}{1.4}
+\begin{table}[ht]
+\centering
+\caption{Comparativo entre PROM, PLA e PAL}
+\label{tab:splds}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{|p{4.0cm}|p{4.0cm}|p{4.0cm}|p{4.0cm}|}
+\hline
+\textbf{Característica}         & \textbf{PROM}                          & \textbf{PLA}                          & \textbf{PAL}                        \\ \hline
+Plano AND                       & Fixo (decodificador completo)          & Programável                           & Programável                         \\ \hline
+Plano OR                        & Programável                            & Programável                           & Fixo                                \\ \hline
+Níveis de programação           & 1                                      & 2                                     & 1                                   \\ \hline
+Flexibilidade lógica            & Baixa                                  & Alta                                  & Média                               \\ \hline
+Custo de fabricação             & Médio                                  & Alto                                  & Baixo                               \\ \hline
+Desempenho                      & Médio                                  & Baixo (atraso em dois níveis)         & Alto                                \\ \hline
+Eficiência para lógica combinacional & Ineficiente                       & Eficiente                             & Eficiente                           \\ \hline
+Suporte a circuitos sequenciais & Não (nativamente)                      & Opcional                              & Sim (flip-flops nas saídas)         \\ \hline
+Finalidade original             & Armazenamento de dados somente leitura & Implementação de funções lógicas      & Implementação de funções lógicas    \\ \hline
+Introdução no mercado           & Anos 1960                              & Início dos anos 1970 (Philips)        & Final dos anos 1970 (AMD)           \\ \hline
+\end{tabular}%
+}
+\legend{Fonte: Elaborado pelo autor com base em \citeonline{freitas2005} e \citeonline{brown1996}.}
+\end{table}
+
+A PROM (\textit{Programmable Read-Only Memory}), embora não tenha sido criada
+para implementar lógica combinacional, foi o primeiro dispositivo programável
+pelo usuário capaz de realizar funções lógicas. Em sua arquitetura, as linhas
+de endereço funcionavam como entradas do circuito e as linhas de dados como
+saídas. O problema é que a PROM contém um decodificador completo que gera todos
+os mintermos possíveis para um dado conjunto de entradas --- e a maioria das
+funções lógicas reais precisa de apenas alguns termos produto, não do conjunto
+completo \cite{freitas2005}. Isso tornava a PROM uma solução muito ineficiente
+para esse fim.
+
+Para resolver esse problema, o PLA (\textit{Programmable Logic Array}) foi
+lançado pela Philips no início dos anos 1970 como o primeiro dispositivo pensado
+especificamente para implementar circuitos lógicos. Sua arquitetura tem dois
+planos de portas lógicas totalmente programáveis: um plano AND, em que cada
+saída pode corresponder a qualquer termo produto das entradas, e um plano OR
+igualmente programável, em que cada saída pode ser configurada como a soma
+lógica de quaisquer termos produto \cite{freitas2005}. Essa flexibilidade,
+porém, tem um custo: dois níveis de lógica configurável geram atrasos de
+propagação maiores e custos de fabricação mais altos, o que limitou sua adoção
+em larga escala.
+
+Para contornar essas desvantagens, o PAL (\textit{Programmable Array Logic})
+foi desenvolvido com apenas um nível de programação: um plano AND programável
+alimentando um plano OR fixo. Isso reduziu os custos e melhorou o desempenho.
+A limitação do plano OR fixo foi resolvida com a criação de vários modelos de
+PAL com configurações de saída diferentes. Além disso, os PALs incorporam
+flip-flops nas saídas, o que permite implementar circuitos sequenciais
+\cite{freitas2005}. A importância dos PALs vai além do impacto prático
+imediato: sua arquitetura serviu de base para as gerações seguintes de PLDs,
+incluindo os CPLDs, que integram múltiplos blocos de lógica programável em um
+único chip.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.75\textwidth]{figuras/evolucao_plds.png}
+  \caption{Linha do tempo da evolução dos dispositivos de lógica programável}
+  \label{fig:evolucao}
+  \legend{Fonte: Elaborado pelo autor com base em \citeonline{freitas2005}.}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%% 4. COMPARATIVO: CPLD VERSUS FPGA %%%%%%%%%%%%%%%%%%%
+\section{Comparativo entre CPLD e FPGA}
+
+CPLD e FPGA pertencem à mesma família dos dispositivos lógicos programáveis e
+compartilham o princípio de configuração pós-fabricação pelo usuário. Mesmo
+assim, suas diferenças de arquitetura são grandes e definem usos bem distintos
+para cada tecnologia. O Quadro~\ref{tab:cpld_fpga} resume as principais
+características de cada uma, facilitando a comparação direta.
+
+\renewcommand{\arraystretch}{1.4}
+\begin{table}[!ht]
+\centering
+\small %
+\caption{Comparativo entre CPLD e FPGA}
+\label{tab:cpld_fpga}
+\adjustbox{max width=\textwidth}{%
+\begin{tabular}{|p{4.0cm}|p{5.5cm}|p{5.5cm}|}
+\hline
+\textbf{Característica}       & \textbf{CPLD}                                              & \textbf{FPGA}                                              \\ \hline
+Arquitetura interna           & Múltiplos blocos SPLD interconectados por matriz PIA       & Arranjo bidimensional de células lógicas (LUTs + registradores) \\ \hline
+Capacidade lógica             & Média --- até $\approx$50 SPLDs típicos equivalentes       & Alta --- de dezenas de milhares a milhões de portas equivalentes \\ \hline
+Temporização                  & Previsível e determinística                                & Variável, dependente do roteamento escolhido               \\ \hline
+Volatilidade                  & Não volátil (EEPROM/Flash) --- retém programação sem energia & Volátil (SRAM) --- requer reconfiguração a cada inicialização \\ \hline
+Custo unitário                & Menor                                                      & Maior                                                      \\ \hline
+Consumo de energia estática   & Menor                                                      & Maior                                                      \\ \hline
+Complexidade de projeto       & Menor                                                      & Maior                                                      \\ \hline
+Densidade lógica              & Limitada                                                   & Muito elevada                                              \\ \hline
+Reconfiguração                & Sim (até $\approx$1 milhão de vezes, via JTAG)             & Sim (praticamente ilimitada)                               \\ \hline
+Recursos embarcados           & Limitados (macrocélulas, PIA)                              & Amplos (BRAM, DSPs, PLLs, núcleos de processador)          \\ \hline
+Aplicações típicas            & Controle sequencial, decodificação, controladores industriais de médio porte & DSP, processadores embarcados, prototipação de ASICs, sistemas de alta complexidade \\ \hline
+Exemplos de família           & Altera MAX~3000A, Xilinx XC9500                            & Intel Cyclone/Stratix, Xilinx Spartan/Virtex               \\ \hline
+Surgimento comercial          & Altera Corp.\ (Classic EPLDs), início dos anos 1980        & Xilinx Inc., 1984                                          \\ \hline
+\end{tabular}%
+}
+\legend{Fonte: Elaborado pelo autor com base em \citeonline{freitas2005}, \citeonline{brown1996} e \citeonline{trimberger2015}.}
+\end{table}
+
+Conforme descrito por \citeonline{brown1996}, a principal diferença de
+arquitetura entre CPLDs e FPGAs está na granularidade dos blocos lógicos e na
+forma como eles se interconectam. Nos CPLDs, os blocos lógicos são
+relativamente grandes (baseados na arquitetura SPLD com múltiplas macrocélulas)
+e conectados por uma matriz de interconexão global de baixa latência --- o que
+garante a previsibilidade de temporização característica dessa tecnologia. Nos
+FPGAs, os blocos lógicos são menores e muito mais numerosos, conectados por uma
+estrutura de roteamento segmentada que oferece grande flexibilidade, mas
+introduz variações nos atrasos de propagação que precisam ser gerenciadas com
+cuidado pelo projetista.
+
+Outro ponto importante é a tecnologia de programação e o que ela significa em
+termos de volatilidade. Os CPLDs usam células EEPROM ou Flash para guardar a
+configuração, o que os torna não voláteis: a programação é mantida mesmo sem
+energia elétrica \cite{freitas2005}. Já os FPGAs tradicionais, baseados em
+SRAM, perdem a configuração quando desligados e precisam de um dispositivo
+externo --- geralmente uma memória Flash --- para recarregar a programação a
+cada inicialização. Essa diferença é bastante relevante em ambientes industriais,
+onde o sistema precisa voltar a operar rapidamente após uma queda de energia.
+
+Do ponto de vista de custo de desenvolvimento, \citeonline{freitas2005}
+destacam que o CPLD é a solução mais adequada para projetos de automação
+industrial de pequeno e médio porte, onde a complexidade lógica é moderada e o
+custo é fator decisivo. Os FPGAs, por outro lado, são a escolha natural para
+projetos que exigem processamento paralelo intensivo, implementação de núcleos
+de processador programável ou capacidade lógica muito maior do que os CPLDs
+conseguem oferecer --- como demonstrado por \citeonline{trimberger2015} em
+aplicações de telecomunicações, processamento de imagens e computação
+científica.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.78\textwidth]{figuras/arquitetura_cpld_fpga.png}
+  \caption{Comparação esquemática das arquiteturas internas de CPLD e FPGA}
+  \label{fig:arq_comparacao}
+  \legend{Fonte: Elaborado pelo autor com base em \citeonline{brown1996}.}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%% 5. APLICAÇÃO EM AUTOMAÇÃO INDUSTRIAL %%%%%%%%%%%%%%%%%%%
+\section{Aplicação em Automação Industrial}
+
+O trabalho prático de \citeonline{freitas2005} mostra de forma concreta o
+potencial do CPLD como alternativa econômica aos CLPs tradicionais em
+aplicações industriais de pequeno e médio porte. Usando um CPLD EPM3064ALC44-10
+da família MAX~3000A da Altera, os autores desenvolveram um controlador lógico
+para uma planta didática que simula um processo industrial de perfuração e teste
+de qualidade de placas, com válvulas eletropneumáticas, cilindros atuadores e
+sensores de posicionamento montados em perfis de alumínio.
+
+O controlador foi projetado para operar com 30 pinos de entrada e saída (19
+entradas e 11 saídas) e utilizou apenas 36 das 64 macrocélulas disponíveis no
+dispositivo --- 56\% da capacidade total ---, o que mostra que ainda havia
+margem para expandir a lógica de controle sem precisar migrar para um
+dispositivo mais caro \cite{freitas2005}. O desenvolvimento foi feito com a
+ferramenta EDA Quartus~II\textsuperscript{\textregistered}, da Altera, que
+permitiu criar, compilar e simular os circuitos lógicos de forma visual e
+intuitiva, com suporte a diagramas de blocos, portas lógicas primitivas e
+componentes da família ASCI~7400. A ferramenta também possibilitou verificar o
+comportamento temporal do circuito, confirmando o atraso de propagação de
+4,5~nanossegundos através de uma macrocélula.
+
+Em termos econômicos, os autores levantaram que um controlador baseado em CLP
+de marca reconhecida custaria, em média, 84\% a mais do que o controlador
+desenvolvido com tecnologia CPLD, além de ter tempo de resposta na ordem de
+milissegundos contra nanossegundos no caso do CPLD \cite{freitas2005}. Esses
+resultados mostram que a tecnologia PLD é viável tanto tecnicamente quanto
+economicamente para automação industrial. Vale destacar, porém, que o uso do
+CPLD em ambiente fabril ainda enfrenta resistências relacionadas à falta de
+mão de obra especializada e à ausência de assistência técnica estruturada como
+a oferecida pelos fabricantes de CLPs tradicionais. Por serem totalmente
+digitais, os CPLDs também exigem implementações adicionais de hardware para
+tratar sinais analógicos, o que pode aumentar a complexidade e o custo em
+processos que envolvam esse tipo de grandeza.
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=0.72\textwidth]{figuras/planta_didatica.png}
+  \caption{Planta didática industrial controlada por CPLD MAX~3000A}
+  \label{fig:planta}
+  \legend{Fonte: Adaptado de \citeonline{freitas2005}.}
+\end{figure}
+
+
+%%%%%%%%%%%%%%%%%%% 6. CONCLUSÃO %%%%%%%%%%%%%%%%%%%
+\section{Conclusão}
+
+Este trabalho reuniu e organizou as principais tecnologias disponíveis para o
+projeto de sistemas digitais, mostrando as características arquiteturais de cada
+abordagem e o que elas significam na hora de escolher a solução mais adequada.
+Ficou claro que a evolução histórica dos dispositivos de lógica programável ---
+da PROM ao PAL, e deste ao CPLD e ao FPGA --- é uma trajetória de melhoria
+contínua, impulsionada pela necessidade de maior capacidade lógica, menor custo
+de desenvolvimento e maior facilidade de uso.
+
+A análise comparativa entre PROM, PLA e PAL mostrou que cada dispositivo
+trouxe contribuições específicas para superar as limitações do anterior: a PROM
+forneceu a inspiração inicial, o PLA introduziu a programabilidade dupla para
+implementar funções lógicas com mais eficiência, e o PAL simplificou a
+arquitetura --- ganhando desempenho ao custo de menor flexibilidade. Esse
+processo culminou nos CPLDs, que integram múltiplos blocos SPLD com
+interconexão programável, e nos FPGAs, que levaram a flexibilidade e a
+capacidade lógica a um nível muito superior.
+
+A comparação entre CPLD e FPGA reforçou que não existe tecnologia melhor em
+todos os casos: cada uma tem vantagens que a tornam mais indicada para um
+determinado conjunto de requisitos. Os CPLDs se destacam em aplicações de
+complexidade intermediária que precisam de temporização previsível, baixo custo
+e programação não volátil, sendo especialmente indicados para automação
+industrial de pequeno e médio porte. Já os FPGAs são a escolha natural para
+projetos de alta densidade lógica, processamento paralelo, prototipação de
+sistemas complexos e implementações que precisam de blocos de DSP e núcleos de
+processador embutidos.
+
+Por fim, os resultados práticos de \citeonline{freitas2005} confirmam que o
+CPLD é uma alternativa tecnicamente sólida e economicamente vantajosa em
+relação aos CLPs tradicionais, especialmente para empresas de pequeno e médio
+porte que buscam soluções de controle de alta performance e baixo custo. Como
+próximo passo natural, sugere-se pesquisas voltadas à aplicação de FPGAs em
+sistemas de automação de grande porte, bem como a produção de material didático
+que facilite o acesso a essas tecnologias por profissionais e estudantes da área
+de automação e sistemas digitais.

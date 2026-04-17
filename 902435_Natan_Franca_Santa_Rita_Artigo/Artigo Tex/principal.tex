@@ -1,0 +1,148 @@
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Template adaptado do modelo ICEI PUC Minas
+%% Disciplina: Arquitetura de Computadores I
+%% Aluno: Natan França Santa Rita
+%% Professor: Theldo Cruz Franqueira
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[a4paper,12pt]{article}
+\usepackage{times}
+\usepackage{abakos}  % pacote com padrão da Abakos baseado no padrão da PUC
+
+% Capa da revista
+
+\newcommand{\monog}{Dispositivos Lógicos Programáveis: Caracterização Tecnológica e Aplicação em Automação Industrial}
+\newcommand{\tipo}{Artigo}
+\newcommand{\editorial}{}
+\newcommand{\lcc}{\scriptsize{Licença Creative Commons Attribution-NonCommercial-NoDerivs 3.0 Unported}}
+
+%%%%%%%%%%%%%%%%%% INFORMAÇÕES SOBRE O AUTOR PRINCIPAL 
+
+\newcommand{\AutorA}{Natan França Santa Rita}
+\newcommand{\funcaoA}{}
+\newcommand{\emailA}{\url{natan.franca@sga.pucminas.br}}
+\newcommand{\cursA}{Aluno do Programa de Graduação em Ciência da Computação --
+Instituto de Ciências Exatas e Informática -- PUC Minas}
+
+\newcommand{\AutorB}{Theldo Cruz Franqueira}
+\newcommand{\funcaoB}{}
+\newcommand{\emailB}{\url{cruz@sga.pucminas.br}}
+\newcommand{\cursB}{Professor do Instituto de Ciências Exatas e Informática --
+PUC Minas}
+
+\newcommand{\univ}{Pontifícia Universidade Católica de Minas Gerais}
+
+\newcommand{\keyword}[1]{\textsf{#1}}
+
+% Para URLs não ultrapassarem a margem
+\usepackage{url}
+\makeatletter
+\g@addto@macro{\UrlBreaks}{\UrlOrds}
+\makeatother
+
+\usepackage{adjustbox}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{multirow}
+
+\usetikzlibrary{arrows,shapes,positioning,shadows,trees}
+
+\tikzset{
+  basic/.style  = {draw, text width=3cm, drop shadow, font=\sffamily, rectangle},
+  root/.style   = {basic, rounded corners=2pt, thin, align=center, fill=blue!30},
+  level 2/.style = {basic, rounded corners=6pt, thin, align=center, fill=green!30,
+                   text width=8em},
+  level 3/.style = {basic, thin, align=left, fill=pink!60, text width=6.5em}
+}
+
+\begin{document}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%% Página de título
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{center}
+\includegraphics[scale=0.2]{figuras/brasao.jpg} \\
+PONTIFÍCIA UNIVERSIDADE CATÓLICA DE MINAS GERAIS \\
+Instituto de Ciências Exatas e de Informática
+\end{center}
+
+\vspace{0cm} {
+\singlespacing \Large{\monog
+\symbolfootnote[1]{Artigo apresentado ao Instituto de Ciências Exatas e
+Informática da Pontifícia Universidade Católica de Minas Gerais como
+requisito parcial da disciplina Arquitetura de Computadores~I,
+sob orientação do Prof.\ Theldo Cruz Franqueira.} \\ }
+}
+
+\vspace{1.0cm}
+
+\begin{flushright}
+\singlespacing
+\normalsize{\AutorA \footnote{\funcaoA \cursA \,-- \emailA .}} \\
+\normalsize{\AutorB \footnote{\funcaoB \cursB \,-- \emailB .}} \\
+\end{flushright}
+\thispagestyle{empty}
+
+\vspace{1.0cm}
+
+%%%%%%%%%%%%%%%%%%% RESUMO %%%%%%%%%%%%%%%%%%%
+\begin{abstract}
+\noindent
+A crescente demanda por soluções eficientes e economicamente viáveis para o
+projeto de sistemas digitais impulsionou o desenvolvimento de diversas
+tecnologias ao longo das últimas décadas. Nesse contexto, os Dispositivos
+Lógicos Programáveis (PLDs) consolidaram-se como alternativas versáteis para
+aplicações que vão da eletrônica de consumo à automação industrial. O presente
+artigo objetiva caracterizar as principais tecnologias de projeto de sistemas
+digitais --- ASIC, ASSP, SPLD, CPLD, SOC e FPGA ---, apresentar a evolução
+histórica dos dispositivos de lógica simples (PROM, PLA e PAL) por meio de
+análise comparativa estruturada e estabelecer um confronto entre as arquiteturas
+CPLD e FPGA. Com base nos estudos de Freitas, Pasqualinoto e Leão (2005), que
+demonstraram a viabilidade do emprego de um CPLD da família MAX~3000A em planta
+de automação industrial didática, e nas contribuições de Brown e Rose (1996) e
+Trimberger (2015) sobre arquiteturas de dispositivos programáveis, conclui-se
+que a escolha da tecnologia mais adequada depende dos requisitos específicos de
+cada projeto, sendo o CPLD indicado para automação de pequeno e médio porte e o
+FPGA, para projetos de alta densidade lógica e elevada complexidade.
+\\\textbf{\keyword{Palavras-chave:}} dispositivos lógicos programáveis; CPLD;
+FPGA; automação industrial; circuitos digitais.
+\end{abstract}
+
+%%%%%%%%%%%%%%%%%%% ABSTRACT %%%%%%%%%%%%%%%%%%%
+\selectlanguage{english}
+\begin{abstract}
+\noindent
+The growing demand for efficient and economically viable solutions in digital
+system design has driven the development of various technologies over recent
+decades. In this context, Programmable Logic Devices (PLDs) have established
+themselves as versatile alternatives for applications ranging from consumer
+electronics to industrial automation. This article aims to characterize the main
+digital system design technologies --- ASIC, ASSP, SPLD, CPLD, SOC, and FPGA
+---, present the historical evolution of simple logic devices (PROM, PLA, and
+PAL) through structured comparative analysis, and establish a comparison between
+CPLD and FPGA architectures. Based on studies by Freitas, Pasqualinoto and
+Leão~(2005), Brown and Rose~(1996), and Trimberger~(2015), it is concluded that
+technology selection depends on each project's specific requirements: CPLDs are
+suitable for small and medium-scale industrial automation, while FPGAs excel in
+high-density, high-complexity logic applications.
+\\\textbf{\keyword{Keywords:}} programmable logic devices; CPLD; FPGA;
+industrial automation; digital circuits.
+\end{abstract}
+
+\selectlanguage{brazilian}
+\onehalfspace
+\setlength{\parindent}{1.25cm}
+
+%%%%%%%%%%%%%%%%%%% CORPO DO ARTIGO %%%%%%%%%%%%%%%%%%%
+\include{textos}
+
+%%%%%%%%%%%%%%%%%%% REFERÊNCIAS %%%%%%%%%%%%%%%%%%%
+\newpage
+\singlespace{
+\renewcommand\refname{REFERÊNCIAS}
+\bibliography{bibliografia}
+}
+\bibliographystyle{abntex2-alf.bst}
+
+\end{document}
