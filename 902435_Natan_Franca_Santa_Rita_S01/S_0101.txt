@@ -1,0 +1,100 @@
+S_01.txt
+902435 - Natan Franca Santa Rita
+
+
+01.) Dada tabela-verdade e o mapa de Veitch-Karnaugh abaixo
+
+Marcar os termos:
+
++-----------+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+|           | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
++-----------+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+| mintermos |   |   | 1 | 1 |   |   | 1 | 1 |   |   |   |   | 1 |   | 1 | 1 |
++-----------+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+|           | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | A | B | C | D | E | F |
++-----------+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+| MAXTERMOS | 0 | 0 |   |   | 0 | 0 |   |   | 0 | 0 | 0 | 0 |   | 0 |   |   |
++-----------+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+---+
+
+
+a.) expressão canônica para SoP(a,b,c,d)
+    m2 + m3 + m6 + m7 + mC + mE + mF =>
+    a'.b'.c.d' + a'.b'.c.d + a'.b.c.d' + a'.b.c.d + a.b.c'.d' + a.b.c.d' + a.b.c.d
+    => a'.b'.c(d'+d) + a'.b.c(d'+d) + a.b.d'(c' + c) + a.b.c(d' + d)
+    => a'.b'.c + a'.b.c + a.b.d' + a.b.c
+    =>a'.c + a.b.d' + a.b.c
+    => c(a' + a.b) + a.b.d'
+    => a'c + b.c + a.b.d'
+  
+b.) expressão canônica para PoS(A,B,C,D)
+    M0 . M1 . M4 . M5 . M8 . M9 . MA . MB . MD =>
+    (A+B+C+D) . (A+B+C+D') . (A+B'+C+D) . (A+B'+C+D') . (A'+B+C+D) . (A'+B+C+D') . (A'+B+C'+D) . (A'+B+C'+D') . (A'+B'+C+D') 
+    => (A+B+C) . (A+B'+C) . (A'+B+C) . (A'+B+C') . (B'+C+D')
+    => (A+C) . (A'+B) . (B'+C+D')
+
+
+c.) simplificação de mintermos pelo mapa de Veitch-Karnaugh
+    m2 + m3 + m6 + m7 + mC + mE + mF => a'.c + b.c + a.b.d'
+
+        / cd
+    ab | 00  | 01  | 11  | 10  |
+    ----------------------------
+    00 |  0  |  0  |  1  |  1  |
+    ----------------------------
+    01 |  0  |  0  |  1  |  1  |
+    ----------------------------
+    11 |  1  |  0  |  1  |  1  |
+    ----------------------------
+    10 |  0  |  0  |  0  |  0  |
+
+       a'.c   +      b.c    +  a.b.d'
+    (2,3,6,7)   (6,7,14,15)   (12,14) =>Combinações
+
+
+
+d.) simplificação de MAXTERMOS pelo mapa de Veitch-Karnaugh
+     M0 . M1 . M4 . M5 . M8 . M9 . MA . MB . MD => (A + C) . (C+D') . (A'+B)
+
+        / CD
+    AB | 00  | 01  | 11  | 10  |
+    ----------------------------
+    00 |  0  |  0  |     |     |
+    ----------------------------
+    01 |  0  |  0  |     |     |
+    ----------------------------
+    11 |     |  0  |     |     |
+    ----------------------------
+    10 |  0  |  0  |  0  |  0  |
+
+     (A + C)  .   (C+D')   .   (A'+B)
+    (0,1,4,5)   (1,5,9,13)   (8,9,10,11) =>Combinações
+
+e.) expressão SoP equivalente com portas NAND (usar dupla negação)
+    partindo da expressão simplificada: 
+    (a'.c + b.c + a.b.d')'' =>
+    => ((a'.c)' . (b.c)' . (a.b.d')')'
+    => nand( nand(nand(a,a),c), nand(b,c), nand(a,b,nand(d,d)))
+
+f .) expressão PoS equivalente com portas NOR (usar dupla negação)
+    partindo da expressão simplificada: 
+    ( (A + C) . (C+D') . (A'+B) )'' =>
+    =>( (A + C)' + (C + D')' + (A' + B)' )'
+    => nor( nor(A,C), nor(C,nor(D,D)), nor(nor(A,A),B) )
+
+______________________________________________________________________________________________
+04.) Dado o valor negativo, já em complemento de 2, 3210(4) , com 01 byte de representação,
+encontrar a soma binária desse valor com 54 (8) . Completar com zeros, se necessário.
+
+
+3210(4) = 11100100(2)
+54(8) = 101100(2)
+
+    1 1   1 1
+    1 1 1 0 0 1 0 0
++   0 0 1 0 1 1 0 0
+-------------------
+  1 0 0 0 1 0 0 0 0 
+ 
+  resposta = 00010000(2) || 100(4) || 20(8)
+
+  // descartado o carry  

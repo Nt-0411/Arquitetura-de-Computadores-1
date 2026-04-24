@@ -1,0 +1,63 @@
+#! /c/Source/iverilog-install/bin/vvp
+:ivl_version "12.0 (devel)" "(s20150603-1539-g2693dd32b)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision + 0;
+:vpi_module "C:\Users\natan\DOCUME~1\ICARUS~1\lib\ivl\system.vpi";
+:vpi_module "C:\Users\natan\DOCUME~1\ICARUS~1\lib\ivl\vhdl_sys.vpi";
+:vpi_module "C:\Users\natan\DOCUME~1\ICARUS~1\lib\ivl\vhdl_textio.vpi";
+:vpi_module "C:\Users\natan\DOCUME~1\ICARUS~1\lib\ivl\v2005_math.vpi";
+:vpi_module "C:\Users\natan\DOCUME~1\ICARUS~1\lib\ivl\va_math.vpi";
+S_0000029695cac330 .scope module, "test_05" "test_05" 2 24;
+ .timescale 0 0;
+v0000029695caa700_0 .var "a", 0 0;
+v0000029695dc6790_0 .var "b", 0 0;
+v0000029695dc6830_0 .net "s", 0 0, L_0000029695dc4570;  1 drivers
+S_0000029695dc6600 .scope module, "M_TESTE" "f_questao_5" 2 28, 2 6 0, S_0000029695cac330;
+ .timescale 0 0;
+    .port_info 0 /OUTPUT 1 "s";
+    .port_info 1 /INPUT 1 "a";
+    .port_info 2 /INPUT 1 "b";
+L_0000029695caa4e0 .functor NOT 1, v0000029695caa700_0, C4<0>, C4<0>, C4<0>;
+L_0000029695dc68d0 .functor NOT 1, v0000029695dc6790_0, C4<0>, C4<0>, C4<0>;
+L_0000029695dc6940 .functor XNOR 1, v0000029695caa700_0, v0000029695dc6790_0, C4<0>, C4<0>;
+L_0000029695dc69b0 .functor NOR 1, L_0000029695caa4e0, L_0000029695dc68d0, C4<0>, C4<0>;
+L_0000029695dc4570 .functor NAND 1, L_0000029695dc6940, L_0000029695dc69b0, C4<1>, C4<1>;
+v0000029695d935a0_0 .net "a", 0 0, v0000029695caa700_0;  1 drivers
+v0000029695d93120_0 .net "b", 0 0, v0000029695dc6790_0;  1 drivers
+v0000029695d93380_0 .net "not_a", 0 0, L_0000029695caa4e0;  1 drivers
+v0000029695caa440_0 .net "not_b", 0 0, L_0000029695dc68d0;  1 drivers
+v0000029695cac4c0_0 .net "out_nor", 0 0, L_0000029695dc69b0;  1 drivers
+v0000029695cac560_0 .net "out_xnor", 0 0, L_0000029695dc6940;  1 drivers
+v0000029695caa660_0 .net "s", 0 0, L_0000029695dc4570;  alias, 1 drivers
+    .scope S_0000029695cac330;
+T_0 ;
+    %vpi_call 2 31 "$display", "S_0105 - Natan Franca Santa Rita - 902435" {0 0 0};
+    %vpi_call 2 32 "$display", "Modulo de teste: Questao 05" {0 0 0};
+    %vpi_call 2 33 "$display", " a b | s" {0 0 0};
+    %vpi_call 2 35 "$monitor", " %b %b | %b", v0000029695caa700_0, v0000029695dc6790_0, v0000029695dc6830_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000029695caa700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000029695dc6790_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000029695caa700_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000029695dc6790_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000029695caa700_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0000029695dc6790_0, 0, 1;
+    %delay 1, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000029695caa700_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0000029695dc6790_0, 0, 1;
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 3;
+    "N/A";
+    "<interactive>";
+    "S_0105.v";
