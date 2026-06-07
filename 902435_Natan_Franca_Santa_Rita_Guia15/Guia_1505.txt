@@ -1,0 +1,40 @@
+// Guia_1505.txt
+// Natan Franca Santa Rita - 902435
+
+; Calcular dado02 / 2
+
+LDA dado02
+
+MVI B, 00H     ; B = quociente
+
+DIV2:
+
+CPI 02H        ; Compara A com 2
+
+JC FIM_DIV     ; Se A < 2 acaba
+
+SUI 02H        ; A = A - 2
+
+INR B          ; Incrementa o quociente
+
+JMP DIV2
+
+FIM_DIV:
+
+; B = dado02 / 2
+
+
+; Calcular dado01 * 2
+
+LDA dado01
+
+ADD A          ; A = dado01 * 2
+
+
+; Subtração final
+
+SUB B          ; A = (dado01 * 2) - (dado02 / 2)
+
+STA dado03
+
+HLT

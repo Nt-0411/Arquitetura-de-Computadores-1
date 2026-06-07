@@ -1,0 +1,23 @@
+// Guia_1501.txt
+// Natan Franca Santa Rita - 902435
+
+
+LXI H, dado01  ; HL aponta para o endereço de dado01
+
+MOV A, M       ; A = MEM[dado01]
+
+INX H          ; HL aponta para dado02
+
+SUB M          ; A = A - MEM[dado02]   ; 
+
+INX H          ; HL aponta para dado03
+
+SUB M          ; A = A - MEM[dado03]
+
+INX H          ; HL aponta para dado04
+
+SUB M          ; A = A - MEM[dado04]
+
+STA dado05     ; Salva o resultado final no endereço de dado05
+
+HLT            ; Parar

@@ -1,0 +1,45 @@
+// Guia_1503.txt
+// Natan França Santa Rita - 902435
+
+
+LDA dado01     
+
+MOV B, A       ; B = dado01
+
+
+LDA dado02
+
+ADD B          ; A = dado01 + dado02
+
+DAA            ; Ajuste BCD
+
+MOV B, A       ; Salva soma parcial
+
+
+LDA dado03
+
+ADD B          ; A = parcial + dado03
+
+DAA
+
+MOV B, A       ; B = dado01 + dado02 + dado03
+
+
+MVI A, 99H
+
+LXI H, dado04
+
+SUB M          ; A = 99H - dado04
+
+ADI 01H        ; A = 99H - dado04 + 1 
+
+DAA            ; Ajusta o complemento
+
+ADD B          ; Soma o complemento ao total 
+
+DAA            ; Final
+
+
+STA dado05
+
+HLT

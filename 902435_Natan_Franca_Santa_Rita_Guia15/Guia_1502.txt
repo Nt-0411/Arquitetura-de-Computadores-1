@@ -1,0 +1,47 @@
+// Guia_1502.txt
+// Natan Franca Santa Rita - 902435
+
+LHLD dado01    ; HL = dado01 (16 bits)
+
+XCHG           ; DE = dado01, HL livre
+
+
+LHLD dado02    ; HL = dado02
+
+; Complemento de 2 no HL 
+
+MOV A, H
+
+CMA
+
+MOV H, A
+
+MOV A, L
+
+CMA
+
+MOV L, A
+
+INX H          ; HL = -dado02
+
+
+DAD D          ; HL = HL + DE -> HL = dado01 - dado02
+
+XCHG           ; DE = dado01 - dado02
+
+
+LHLD dado03    ; HL = dado03
+
+DAD D          ; HL = dado01 - dado02 + dado03
+
+XCHG           ; DE = acumulador
+
+
+LHLD dado04    ; HL = dado04
+
+DAD D          ; HL = dado01 - dado02 + dado03 + dado04
+
+
+SHLD dado05    ; Salva o resultado de 16 bits em dado05
+
+HLT

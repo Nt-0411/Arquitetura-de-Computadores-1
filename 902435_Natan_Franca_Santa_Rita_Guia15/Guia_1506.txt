@@ -1,0 +1,24 @@
+// Guia_1506.txt
+// Natan Franca Santa Rita
+
+
+LDA dado02
+
+ADD A          ; A = 2*dado02
+
+ADD A          ; A = 4*dado02
+
+MOV B, A       ; B = 4*dado02
+
+
+LDA dado01
+
+ADD B          ; A = dado01 + 4*dado02
+
+ADD A          ; A = 2 * (dado01 + 4*dado02)
+
+
+STA dado03
+
+HLT
+

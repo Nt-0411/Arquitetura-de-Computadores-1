@@ -1,0 +1,55 @@
+//Guia_1507.txt
+// Natan Franca Santa Rita - 902435
+
+
+; Calcular dado01 % 4
+
+LDA dado01
+
+MOD4:
+
+CPI 04H        ; Compara A com 4
+
+JC FIM_MOD     ; Se A < 4 sobra o resto
+
+SUI 04H        ; Subtrai 4
+
+JMP MOD4
+
+FIM_MOD:
+
+MOV C, A       ; C = resto dado01 % 4
+
+
+; Calcular dado02 / 2 
+
+LDA dado02
+
+MVI B, 00H
+
+DIV2:
+
+CPI 02H
+
+JC FIM_DIV
+
+SUI 02H
+
+INR B
+
+JMP DIV2
+
+FIM_DIV:
+
+; B = dado02 / 2
+
+
+; Soma final
+
+MOV A, B       ; A = dado02 / 2
+
+ADD C          ; A = (dado02 / 2) + (dado01 % 4)
+
+STA dado03
+
+HLT
