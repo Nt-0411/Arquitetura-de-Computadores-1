@@ -1,0 +1,19 @@
+// Guia_1604.txt
+// 902435 - Natan Franca Santa Rita
+
+ JMP MAIN
+MAIN: LXI H,0050
+ MOV B,M
+ INX H
+ MOV A,M
+LOOP_MIN: DCR B
+ JZ END_MIN
+ INX H
+ MOV C,M
+ CMP C
+ JC LOOP_MIN
+ MOV A,C
+ JMP LOOP_MIN
+END_MIN: STA 0060
+ HLT
+END:

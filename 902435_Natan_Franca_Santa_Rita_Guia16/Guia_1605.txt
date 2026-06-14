@@ -1,0 +1,24 @@
+// Guia_1605.txt
+// 902435 - Natan Franca Santa Rita
+
+ JMP MAIN
+MAIN: LXI H,0050
+ MOV A,M
+ MOV B,A
+ ANI F0
+ RAR
+ RAR
+ RAR
+ RAR
+ ADD A
+ MOV C,A
+ ADD A
+ ADD A
+ ADD C
+ MOV C,A
+ MOV A,B
+ ANI 0F
+ ADD C
+ STA 0052
+ HLT
+END:
